@@ -1,0 +1,104 @@
+:root{--gold:#e6b450;--maroon:#5a1230;--ink:#150814;--line:#52294a}
+*{-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{
+  font-family:'Poppins',sans-serif;color:#f6ead7;background-color:var(--ink);
+  background-image:
+    radial-gradient(ellipse at 50% -5%,#8a1f50 0%,transparent 55%),
+    repeating-conic-gradient(from 45deg,#1d0c1b 0 25%,#170a14 0 50%);
+  background-size:100% 100%,38px 38px;
+  overflow-x:hidden;
+}
+/* glow orbs peeche */
+.orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.45;z-index:0;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+.o1{width:260px;height:260px;background:#c2185b;top:12%;left:-90px}
+.o2{width:300px;height:300px;background:#e6a21f;bottom:6%;right:-110px;animation-delay:-6s}
+@keyframes drift{to{transform:translate(40px,-50px) scale(1.15)}}
+
+/* phone ko poora bhare */
+.app{position:relative;z-index:1;max-width:520px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;
+  padding:max(18px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom))}
+.app>header{padding:4px 0 14px}
+.app>main{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:16px}
+
+.title{font-family:'Rozha One',serif;font-size:clamp(2rem,9vw,2.8rem);line-height:1.1;margin:0;
+  background:linear-gradient(90deg,#f6d27a,#fff3c4,#e6a21f,#f6d27a);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:shine 5s linear infinite;filter:drop-shadow(0 3px 14px rgba(230,180,80,.35))}
+.title small{display:block;font-family:'Poppins',sans-serif;font-size:.7rem;letter-spacing:.4em;margin-top:8px;
+  -webkit-text-fill-color:#d9b9c6;color:#d9b9c6}
+@keyframes shine{to{background-position:-250% 0}}
+
+/* role chips (home) */
+.role-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.chip{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;padding:10px 2px;text-align:center;
+  font-size:.7rem;color:#e9d6c0;backdrop-filter:blur(6px)}
+.chip i{display:block;font-style:normal;font-size:1.7rem;animation:float 3s ease-in-out infinite}
+.chip:nth-child(2) i{animation-delay:-.7s}.chip:nth-child(3) i{animation-delay:-1.4s}.chip:nth-child(4) i{animation-delay:-2.1s}
+.chip b{display:block;color:var(--gold);font-size:.85rem}
+@keyframes float{50%{transform:translateY(-5px)}}
+
+/* glass cards */
+.card{background:linear-gradient(160deg,rgba(60,24,54,.85),rgba(28,11,27,.9));border:1px solid var(--line);border-radius:24px;
+  backdrop-filter:blur(10px);box-shadow:0 14px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.07)}
+.form-control{background:#130712;border:1px solid var(--line);color:#fff;border-radius:14px;padding:.8rem 1rem;font-size:1rem}
+.form-control::placeholder{color:#8c6f84}
+.form-control:focus{background:#130712;color:#fff;border-color:var(--gold);box-shadow:0 0 0 .22rem rgba(230,180,80,.2)}
+.input-group>.form-control{border-radius:14px 0 0 14px}.input-group>.btn{border-radius:0 14px 14px 0}
+
+/* bade buttons - phone ke liye */
+.btn{border-radius:14px;font-weight:600;min-height:50px;padding:.6rem 1.1rem;transition:transform .12s,box-shadow .2s}
+.btn:active{transform:scale(.96)}
+.btn-warning{background:linear-gradient(135deg,#f6d27a,#d9982b);border:0;color:#2b1305;box-shadow:0 6px 20px rgba(230,162,31,.35)}
+.btn-warning:hover,.btn-warning:focus{background:linear-gradient(135deg,#f6d27a,#d9982b);color:#2b1305;box-shadow:0 8px 26px rgba(230,162,31,.55)}
+.btn-warning:disabled{opacity:.45;box-shadow:none}
+.btn-success{background:linear-gradient(135deg,#2fa66b,#1b7448);border:0}
+.btn-danger{background:linear-gradient(135deg,#dc3a50,#a01c2d);border:0;min-width:120px;box-shadow:0 6px 18px rgba(220,58,80,.35)}
+.btn-outline-light{border-color:var(--line);border-radius:999px;min-height:38px;padding:.3rem 1rem}
+#copyBtn{width:fit-content}
+.divider{display:flex;align-items:center;gap:10px;color:#a98a9e;font-size:.75rem}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.badge.bg-secondary{background:var(--maroon)!important;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:.55em 1.1em}
+
+.code-text{font-family:'Rozha One',serif;letter-spacing:.3em;padding-left:.3em;color:var(--gold);font-size:clamp(2.6rem,14vw,3.6rem);
+  text-shadow:0 0 26px rgba(230,180,80,.5)}
+.list-group-item{background:rgba(20,8,19,.7);border-color:var(--line);color:#f6ead7;padding:.8rem 1rem}
+.list-group-item:first-child{border-radius:14px 14px 0 0}.list-group-item:last-child{border-radius:0 0 14px 14px}
+.list-group-numbered>.list-group-item::before{color:var(--gold);font-weight:700}
+.winner{font-family:'Rozha One',serif;color:var(--gold);font-size:2.2rem;text-shadow:0 0 24px rgba(230,180,80,.5)}
+
+/* Parchi - bada, phone par bhara hua */
+.flip-wrap{width:clamp(170px,52vw,230px);aspect-ratio:3/4;perspective:1000px;cursor:pointer;filter:drop-shadow(0 14px 22px rgba(0,0,0,.6))}
+.flip-wrap:not(.flipped){animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform .85s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.flip-wrap.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;inset:0;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;border:3px solid var(--gold);box-shadow:inset 0 0 0 5px rgba(0,0,0,.25)}
+.flip-front{background:radial-gradient(circle,rgba(230,180,80,.28) 0 2px,transparent 3px) 0 0/20px 20px,linear-gradient(145deg,#9a2256,#4a0f2a)}
+.flip-front span{font-size:4rem;color:var(--gold);text-shadow:0 0 20px rgba(230,180,80,.7)}
+.flip-front small{color:#f3d9a0;margin-top:.5rem;letter-spacing:.3em;font-size:.7rem}
+.flip-back{transform:rotateY(180deg);font-family:'Rozha One',serif;font-size:1.7rem;color:#2b1305;
+  background:linear-gradient(145deg,#fff1cf,#e8c987)}
+.flip-back .em{font-size:4.6rem;line-height:1.1;margin-bottom:.3rem}
+/* optional: agar script me r-Role class lagi ho to rang badlega */
+.r-Raja{background:linear-gradient(145deg,#f6d27a,#c98a1b)}
+.r-Mantri{background:linear-gradient(145deg,#4a7fe0,#243f8f);color:#fff}
+.r-Chor{background:linear-gradient(145deg,#d63a4f,#7d1220);color:#fff}
+.r-Sipahi{background:linear-gradient(145deg,#37a56d,#17583a);color:#fff}
+
+#status{min-height:3rem;line-height:1.55;font-size:1.02rem}
+#status b{color:var(--gold)}
+.table{--bs-table-bg:transparent;--bs-table-color:#f6ead7;--bs-table-border-color:var(--line);font-size:.95rem}
+.table thead th{color:#c9a9b8;font-weight:500;font-size:.78rem}
+.table tbody tr:first-child td:first-child{color:var(--gold);font-weight:600}
+
+/* toast upar tairta hua */
+#alertBox{position:fixed;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;z-index:2000;max-width:496px;margin:0 auto}
+.alert{border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+
+.credit{text-align:center;font-size:.78rem;color:#b99aae;padding-top:6px}
+.credit b{color:var(--gold);font-weight:600}
+
+@media (min-width:600px){.app{padding-top:40px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
