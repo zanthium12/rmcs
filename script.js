@@ -1,12 +1,12 @@
 /* ===== FIREBASE CONFIG (apni keys yaha daal) ===== */
 const firebaseConfig = {
-  apiKey: "AIzaSyDF1G06f5ls7QWiEJ0ogNwZqBQ5KEJ0TTU",
+  apiKey: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   authDomain: "rmcs-afa84.firebaseapp.com",
-  databaseURL: "https://rmcs-afa84-default-rtdb.asia-southeast1.firebasedatabase.app",
+  databaseURL: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   projectId: "rmcs-afa84",
-  storageBucket: "rmcs-afa84.firebasestorage.app",
-  messagingSenderId: "725559803226",
-  appId: "1:725559803226:web:e96646c2e7b9ad2594c763",
+  storageBucket: "rmcs-afa84.xxxxxxxxxxxxxxxx.app",
+  messagingSenderId: "xxxxxxxxxxxxxxxxxxxx",
+  appId: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   measurementId: "G-DQDX4H69XH"
 };
 firebase.initializeApp(firebaseConfig);
